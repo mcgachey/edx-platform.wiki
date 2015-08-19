@@ -1,5 +1,9 @@
 The following are some quick-and-dirty instructions for getting the edX LTI provider up and running and displaying content in Canvas. This document will be superseded by the official edX LTI provider documentation.
 
+## Assumptions
+* An edX course is created specifically to access over LTI (i.e. regular edX students cannot take the course). We implement this by cloning (exporting and importing) a course, and setting its completion date in the past.
+
+
 ## Setting up edX
 The LTI provider functionality is encapsulated in the lti_provider app (edx-platform/lms/djangoapps/lti_provider). The feature is disabled by default; in order to enable the functionality the ENABLE_LTI_PROVIDER feature flag must be set. This does three things:
 * It enables the LTI provider functionality throughout the platform.
@@ -24,4 +28,16 @@ Before using the LTI Provider, you must first set up an OAuth key/secret pair fo
 
 Generate a secure key and secret pair and add it to the edX platform, either using the Django admin console or by inserting directly into the lti_provider_lticonsumer table in the database. The consumer_name field is a convenience to simplify key management, and the instance_guid field should be left NULL (it will be filled in when an LTI request is made).
 
-Once the consumer credentials have been added to the database, you can create the edX app in Canvas (in a course, use Settings->Apps->View App Configurations->Add App.
+Once the consumer credentials have been added to the database, you can create the edX app in Canvas (in a course, use Settings->Apps->View App Configurations->Add App. Fill in the fields as follows:
+
+* Configuration Type: Manual Entry
+* Name: Some user-friendly name (we use "Open edX at Harvard")
+* Consumer Key: The key that you generated in the previous step.
+* Consumer Secret: The secret that you generated in the previous step.
+* Launch URL: Leave blank.
+* Domain: The domain of your Open edX server without any https. (e.g. openedx.example.com)
+* Custom Fields: Leave blank.
+* Description: Some user-friendly description.
+
+### Content Addressing
+The LTI provider can serve up any piece of courseware in a course (apart from those that have not yet been published).

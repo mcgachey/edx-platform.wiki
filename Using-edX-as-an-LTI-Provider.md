@@ -40,7 +40,7 @@ Once the consumer credentials have been added to the database, you can create th
 * Description: Some user-friendly description.
 
 ### Content Addressing
-The LTI provider can serve up any piece of courseware in a course (apart from those that have not yet been published). The content is determined by the URL to which the LTI launch request is sent. URLs have the format:
+The LTI provider can serve up any piece of courseware in a course (apart from those that have not yet been published). Content can be addressed at the section, the vertial or the component level (anything that is addressed by a usage ID). The content is determined by the URL to which the LTI launch request is sent, using the format:
 
 https://openedx.example.com/lti_provider/courses/{course id}/{usage id}
 
@@ -58,3 +58,10 @@ Using split mongo, the same content would be addressed as:
 > {usage id}: block-v1:edX+DemoX+Demo_Course+type@sequential+block@basic_questions
 
 > LTI URL: http://openedx.example.com/lti_provider/courses/course-v1:edX+DemoX+Demo_Course/block-v1:edX+DemoX+Demo_Course+type@sequential+block@basic_questions
+
+There isn't currently a great way to get these values for a given piece of content. The course id can be found in the URL when viewing a course in the LMS, and the usage ID can be found from viewing the page source for a piece of courseware (look for the data-usage-id attribute when inspecting an element). 
+
+At Harvard we add content to Canvas using a custom tool that we have built (https://github.com/penzance/edx-in-canvas) that takes care of the course and usage id parsing. The tool is open source but alpha quality.
+
+### Grading
+By creating a module item with the above URL structure, you can load edX content in Canvas. If you want to 

@@ -42,11 +42,19 @@ Once the consumer credentials have been added to the database, you can create th
 ### Content Addressing
 The LTI provider can serve up any piece of courseware in a course (apart from those that have not yet been published). The content is determined by the URL to which the LTI launch request is sent. URLs have the format:
 
-https://openedx.example.com/lti_provider/courses/<course id>/<usage id>
+https://openedx.example.com/lti_provider/courses/{course id}/{usage id}
 
 The format of the course ID and the usage ID will vary depending on whether your edX installation uses split or regular Mongo. In the basic case (used by the devstack or the Full Stack installations), and example would be:
-* <course id>: edX/DemoX/Demo_Course
-* <usage id>: i4x:;_;_edX;_DemoX;_sequential;_basic_questions
-* LTI URL: http://localhost:8000/lti_provider/courses/edX/DemoX/Demo_Course/i4x:;_;_edX;_DemoX;_sequential;_basic_questions
+> {course id}: edX/DemoX/Demo_Course
 
+> {usage id}: i4x:;_;_edX;_DemoX;_sequential;_basic_questions
 
+> LTI URL: http://openedx.example.com/lti_provider/courses/edX/DemoX/Demo_Course/i4x:;_;_edX;_DemoX;_sequential;_basic_questions
+
+Using split mongo, the same content would be addressed as:
+
+> {course id}: course-v1:edX+DemoX+Demo_Course
+
+> {usage id}: block-v1:edX+DemoX+Demo_Course+type@sequential+block@basic_questions
+
+> LTI URL: http://openedx.example.com/lti_provider/courses/course-v1:edX+DemoX+Demo_Course/block-v1:edX+DemoX+Demo_Course+type@sequential+block@basic_questions
